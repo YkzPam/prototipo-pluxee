@@ -1,0 +1,47 @@
+Name                                          Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------
+beneficios\balance_snapshot.py                   15      0   100%
+beneficios\charts.py                             51      1    98%   17
+beneficios\context_processors.py                 26      2    92%   19-20
+beneficios\csv_export.py                          5      0   100%
+beneficios\database_access.py                     3      0   100%
+beneficios\demo_catalog.py                        1      1     0%   4
+beneficios\demo_credentials.py                    2      2     0%   3-4
+beneficios\events.py                             36      0   100%
+beneficios\forms.py                              17      0   100%
+beneficios\forms_admin_incidents.py              17      0   100%
+beneficios\forms_admin_merchants.py              40      3    92%   42, 56, 58
+beneficios\forms_admin_reports.py                19      3    84%   25, 27, 29
+beneficios\forms_extra.py                        72      2    97%   74, 76
+beneficios\forms_support.py                      18      0   100%
+beneficios\forms_users.py                        60      0   100%
+beneficios\middleware.py                         84      0   100%
+beneficios\models.py                            226      4    98%   200, 204, 280, 312
+beneficios\parameters.py                         21      0   100%
+beneficios\policies.py                           36      0   100%
+beneficios\receipt_pdf.py                        61      0   100%
+beneficios\responses.py                          14      0   100%
+beneficios\security.py                           64      7    89%   41-44, 57-58, 64, 86
+beneficios\services.py                           80      1    99%   91
+beneficios\signals.py                            37      2    95%   30, 37
+beneficios\support_history.py                    10      1    90%   15
+beneficios\templatetags\merchant_visuals.py      10      0   100%
+beneficios\templatetags\moneda.py                10      0   100%
+beneficios\templatetags\portal_summary.py         9      1    89%   12
+beneficios\urls.py                               12      0   100%
+beneficios\validators.py                         13      0   100%
+beneficios\views.py                             383     11    97%   37-39, 82, 131-133, 222, 464, 537, 549, 559
+beneficios\views_activity.py                     24      0   100%
+beneficios\views_admin_incidents.py              27     15    44%   16-37
+beneficios\views_admin_merchants.py              82     60    27%   19-20, 26-36, 46-61, 69-104
+beneficios\views_admin_parameters.py             42      3    93%   67-69
+beneficios\views_admin_reports.py                84     23    73%   25-27, 37, 39, 94-122
+beneficios\views_extra.py                       360     23    94%   42, 53, 73, 90, 165, 308, 334, 355-356, 378, 392, 401, 408-410, 424, 431, 441, 462, 476-478, 486
+beneficios\views_interface.py                    27      0   100%
+beneficios\views_notifications.py                53      3    94%   18-20
+beneficios\views_portal.py                      104     62    40%   27-33, 37-52, 56-77, 83-84, 97-114, 143-144
+beneficios\views_restoration.py                  36      2    94%   42-43
+beneficios\views_support.py                      75      6    92%   24, 58, 61, 63-65, 80
+beneficios\views_users.py                       196     28    86%   41-42, 51-53, 71, 79, 82, 147, 194, 202-222, 235, 258-263, 273
+---------------------------------------------------------------------------
+TOTAL                                          2562    266    90%

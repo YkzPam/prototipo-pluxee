@@ -11,6 +11,8 @@ from config.runtime import RUNTIME_DIR
 from config.tls_local import CERTIFICATE, PRIVATE_KEY, prepare_certificate
 from config.vault import load_vault
 
+SERVER_NAME = 'Prototipo'
+
 CERTIFICATE_HINT = (
     '{hora}  AVISO  El navegador rechazó el certificado local ({veces} intento(s) en el último minuto).\n'
     '              Instalar .runtime\\security\\web_tls\\Pluxee_Prototipo_Local.crt en «Entidades de\n'
@@ -42,7 +44,8 @@ def main():
     vault = load_vault()
     prepare_certificate(vault)
     port = int(os.environ.get('PLUXEE_HTTPS_PORT', '8443'))
-    server = LocalServer(('127.0.0.1', port), application, numthreads=12)
+    # Nombre genérico en el encabezado Server: no se informa el software ni su versión (hallazgo ZAP 10036).
+    server = LocalServer(('127.0.0.1', port), application, numthreads=12, server_name=SERVER_NAME)
     server.ssl_adapter = BuiltinSSLAdapter(
         str(CERTIFICATE), str(PRIVATE_KEY), private_key_password=vault['TLS_KEY_PASSWORD'])
     server.ssl_adapter.context.minimum_version = ssl.TLSVersion.TLSv1_2
