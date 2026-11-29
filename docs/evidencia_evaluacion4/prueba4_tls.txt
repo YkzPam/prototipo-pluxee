@@ -1,0 +1,30 @@
+=== -tls1
+Connecting to 127.0.0.1
+C06C0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../openssl-3.5.6/ssl/record/rec_layer_s3.c:918:SSL alert number 70
+=== -tls1_1
+Connecting to 127.0.0.1
+44500000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../openssl-3.5.6/ssl/record/rec_layer_s3.c:918:SSL alert number 70
+=== -tls1_2
+Connecting to 127.0.0.1
+depth=0 CN=Prototipo Pluxee local
+verify error:num=18:self-signed certificate
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.2
+Ciphersuite: ECDHE-RSA-AES256-GCM-SHA384
+Peer certificate: CN=Prototipo Pluxee local
+Hash used: SHA256
+=== -tls1_3
+Connecting to 127.0.0.1
+depth=0 CN=Prototipo Pluxee local
+verify error:num=18:self-signed certificate
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+Peer certificate: CN=Prototipo Pluxee local
+Hash used: SHA256
+=== -tls1_2 -cipher DES-CBC3-SHA
+Call to SSL_CONF_cmd(-cipher, DES-CBC3-SHA:@SECLEVEL=0) failed
+CC560000:error:0A0000B9:SSL routines:SSL_CTX_set_cipher_list:no cipher match:../openssl-3.5.6/ssl/ssl_lib.c:3377:
+=== -tls1_2 -cipher AES128-SHA
+Connecting to 127.0.0.1
+D8120000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../openssl-3.5.6/ssl/record/rec_layer_s3.c:918:SSL alert number 40

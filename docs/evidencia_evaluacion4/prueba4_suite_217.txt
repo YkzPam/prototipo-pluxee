@@ -1,0 +1,162 @@
+Creating test database for alias 'default'...
+
+...Forbidden: /seguimiento/bitacora/
+Forbidden: /seguimiento/exportar/
+Method Not Allowed (POST): /seguimiento/exportar/
+..Bad Request: /seguimiento/exportar/
+Bad Request: /seguimiento/exportar/
+.Not Found: /seguimiento/bitacora/
+Not Found: /seguimiento/exportar/
+Not Found: /seguimiento/bitacora/
+Not Found: /seguimiento/exportar/
+Not Found: /seguimiento/bitacora/
+Not Found: /seguimiento/exportar/
+.Forbidden: /seguimiento/bitacora/
+...Service Unavailable: /api/cuentas/1/saldo/
+.Service Unavailable: /api/cuentas/1/saldo/
+Forbidden: /api/cuentas/2/saldo/
+Unauthorized: /api/cuentas/1/saldo/
+.Service Unavailable: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+....Conflict: /pagar/
+.Service Unavailable: /pagar/
+..Bad Request: /pagar/
+Bad Request: /pagar/
+.Bad Request: /pagar/
+.Bad Request: /pagar/
+.Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+..Bad Request: /comercios/
+Bad Request: /comercios/
+Bad Request: /comercios/
+Bad Request: /comercios/
+Not Found: /comercios/3/favorito/
+Method Not Allowed (GET): /comercios/1/favorito/
+..Forbidden (CSRF cookie not set.): /pagar/
+Forbidden (CSRF token missing.): /tarjeta/
+Forbidden (CSRF token missing.): /perfil/
+Forbidden (CSRF token missing.): /comercios/1/favorito/
+..Not Found: /pagar/comprobante/c7704365-bb45-4e89-8d55-2db40322831e/
+Not Found: /pagar/comprobante/67a95ff5-73a3-417c-9530-d742e4991c75/
+.Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Too Many Requests: /pagar/
+.Bad Request: /perfil/
+Bad Request: /perfil/
+Bad Request: /perfil/
+Bad Request: /perfil/
+Bad Request: /perfil/
+..Conflict: /pagar/
+Conflict: /pagar/
+...Service Unavailable: /pagar/
+Service Unavailable: /pagar/
+...........Forbidden: /seguimiento/
+Forbidden: /seguimiento/servicios/
+.Service Unavailable: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+Service Unavailable: /api/cuentas/1/movimientos/
+..Unauthorized: /api/movimientos/1/detalle/
+Not Found: /api/movimientos/1/detalle/
+Service Unavailable: /api/movimientos/1/detalle/
+...Not Found: /notificaciones/2/leer/
+Forbidden (CSRF cookie not set.): /notificaciones/leer-todas/
+.Bad Request: /api/cuentas/1/movimientos/
+.....Bad Request: /reportes/
+..Forbidden (CSRF cookie not set.): /cuenta/clave/
+..Forbidden: /api/cuentas/1/saldo/
+Forbidden: /api/sesion/actividad/
+.Forbidden: /seguimiento/
+Unauthorized: /api/sesion/actividad/
+Unauthorized: /api/sesion/actividad/
+.Service Unavailable: /pagar/
+.Bad Request: /pagar/
+Bad Request: /pagar/
+.Conflict: /pagar/
+Bad Request: /pagar/
+.Bad Request: /pagar/clave-dinamica/
+Too Many Requests: /pagar/clave-dinamica/
+Conflict: /pagar/clave-dinamica/
+.Bad Request: /pagar/
+...Bad Request: /pagar/
+Bad Request: /pagar/
+.Bad Request: /pagar/
+.Conflict: /pagar/
+Conflict: /pagar/
+.Service Unavailable: /pagar/
+Service Unavailable: /pagar/
+Conflict: /pagar/
+.Conflict: /pagar/
+Bad Request: /pagar/
+...Bad Request: /pagar/
+Forbidden (CSRF token missing.): /pagar/
+..Unauthorized: /api/consultas/estado/
+.Unauthorized: /api/consultas/estado/
+Forbidden: /api/consultas/estado/
+Method Not Allowed (POST): /api/consultas/estado/
+.Service Unavailable: /api/consultas/estado/
+.............Bad Request: /reportes/
+.Forbidden: /seguimiento/reportes/
+Forbidden: /seguimiento/reportes/1008e798-f353-46dd-a7c9-7e245dea722d/
+Forbidden (CSRF cookie not set.): /reportes/
+Method Not Allowed (GET): /seguimiento/reportes/1008e798-f353-46dd-a7c9-7e245dea722d/
+Forbidden (CSRF token missing.): /seguimiento/reportes/1008e798-f353-46dd-a7c9-7e245dea722d/
+..Forbidden: /seguimiento/interrupciones/1/verificar/
+..Forbidden: /seguimiento/parametros/
+Forbidden: /seguimiento/parametros/
+..Bad Request: /seguimiento/parametros/
+Bad Request: /seguimiento/parametros/
+Bad Request: /seguimiento/parametros/
+Bad Request: /seguimiento/parametros/
+Bad Request: /seguimiento/parametros/
+............Unauthorized: /api/cuentas/1/saldo/
+Forbidden: /api/cuentas/1/saldo/
+.Forbidden: /seguimiento/usuarios/4/
+..Forbidden: /seguimiento/usuarios/
+Forbidden: /seguimiento/usuarios/crear/
+Forbidden: /seguimiento/usuarios/4/
+Forbidden: /seguimiento/usuarios/4/
+..Unauthorized: /api/cuentas/1/saldo/
+...Not Found: /seguimiento/usuarios/2/
+....Unauthorized: /api/cuentas/1/saldo/
+.Forbidden: /api/cuentas/2/saldo/
+Forbidden: /api/cuentas/2/movimientos/
+Forbidden: /api/cuentas/999999/saldo/
+...Forbidden: /api/cuentas/1/saldo/
+.Method Not Allowed (GET): /seguimiento/servicios/
+...Forbidden: /seguimiento/
+Forbidden: /seguimiento/servicios/
+......Unauthorized: /api/cuentas/1/saldo/
+Unauthorized: /api/cuentas/1/movimientos/
+..Unauthorized: /api/cuentas/1/saldo/
+Unauthorized: /api/cuentas/1/saldo/
+...Service Unavailable: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+.Bad Request: /api/cuentas/1/movimientos/
+Bad Request: /api/cuentas/1/movimientos/
+Bad Request: /api/cuentas/1/movimientos/
+Bad Request: /api/cuentas/1/movimientos/
+Bad Request: /api/cuentas/1/movimientos/
+...Method Not Allowed (GET): /salir/
+Unauthorized: /api/cuentas/1/saldo/
+..Service Unavailable: /api/cuentas/1/movimientos/
+....Forbidden (CSRF cookie not set.): /ingresar/
+Forbidden (CSRF cookie not set.): /seguimiento/servicios/
+Forbidden (CSRF token missing.): /salir/
+..............................................................
+----------------------------------------------------------------------
+Ran 217 tests in 54.936s
+
+OK
+Destroying test database for alias 'default'...
+
+Found 217 test(s).
+System check identified no issues (0 silenced).

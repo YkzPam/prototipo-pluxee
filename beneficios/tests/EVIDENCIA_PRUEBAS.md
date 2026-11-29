@@ -107,3 +107,7 @@ Fecha: 25 de noviembre de 2026. Se analizó `https://127.0.0.1:8443` (modo de pr
 ### Verificación de TLS (complemento de la Prueba 4)
 
 Fecha: 25 de noviembre de 2026. Con el prototipo en modo de presentación se comprobó con OpenSSL 3.5.6 qué versiones de TLS acepta `https://127.0.0.1:8443`. El servidor rechazó TLS 1.0 y TLS 1.1 con la alerta `protocol version` (alerta 70) y también el cifrado `AES128-SHA`, que no ofrece secreto perfecto hacia adelante (alerta 40). Aceptó TLS 1.2 con `ECDHE-RSA-AES256-GCM-SHA384` y TLS 1.3 con `TLS_AES_256_GCM_SHA384`. Una solicitud HTTP sin cifrar al mismo puerto no recibió respuesta. Esta verificación cubre el requerimiento RNF06 de la Evaluación Sumativa 2 (uso de HTTPS) y la categoría A02 del OWASP Top 10:2021.
+
+## Pruebas 2 y 3 del informe: repetición con registro
+
+Fecha: 28 de noviembre de 2026. Se repitieron los diez casos de integración y los recorridos S01 a S04, todos con el resultado previsto. El perfil de carga se ejecutó dos veces: la primera, con otras pruebas en paralelo, completó 2.399 consultas correctas de 2.400 (una falló por tiempo de espera) con percentil 95 de 1.047 ms; la segunda, sin otras pruebas, completó 2.400 de 2.400 con percentil 95 de 406 ms. Ambas cumplen RNF01 y RNF02. Los registros están en `docs/evidencia_evaluacion4/`.

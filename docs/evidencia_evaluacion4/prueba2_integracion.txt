@@ -1,0 +1,66 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 10 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, beneficios, contenttypes, identidad, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying identidad.0001_initial... OK
+  Applying identidad.0002_demo_login_directo... OK
+  Applying identidad.0003_clave_admin_demo... OK
+  Applying identidad.0004_user_access_revision_alter_user_is_staff_and_more... OK
+  Applying beneficios.0001_initial... OK
+  Applying beneficios.0002_funciones_academicas... OK
+  Applying beneficios.0003_remove_movement_movement_amount_positive_and_more... OK
+  Applying beneficios.0004_registrar_interrupciones... OK
+  Applying beneficios.0005_reportes_y_comprobacion... OK
+  Applying beneficios.0006_medios_pago... OK
+  Applying beneficios.0007_movement_credit_reference... OK
+  Applying beneficios.0008_auditevent_target... OK
+  Applying beneficios.0009_notification... OK
+  Applying beneficios.0010_incident_assignment_history... OK
+  Applying beneficios.0011_datos_demo_realistas... OK
+  Applying beneficios.0012_parametros_sistema... OK
+  Applying beneficios.0013_categorias_y_ayuda... OK
+  Applying sessions.0001_initial...test_account_owner_reads_balance_computed_from_persisted_movements (beneficios.tests.test_workflows.PrototypeWorkflowsTests.test_account_owner_reads_balance_computed_from_persisted_movements) ... ok
+test_filters_constrain_date_kind_and_pagination (beneficios.tests.test_workflows.PrototypeWorkflowsTests.test_filters_constrain_date_kind_and_pagination) ... ok
+test_interrupted_balance_is_pending_without_zero_and_recovers_after_retry (beneficios.tests.test_workflows.PrototypeWorkflowsTests.test_interrupted_balance_is_pending_without_zero_and_recovers_after_retry) ... Service Unavailable: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+ok
+test_valid_payment_creates_one_own_debit_receipt_and_persisted_balance (beneficios.tests.test_extension_flows.ExtendedPrototypeFlowsTests.test_valid_payment_creates_one_own_debit_receipt_and_persisted_balance) ... ok
+test_same_payment_request_is_idempotent_and_does_not_debit_twice (beneficios.tests.test_extension_flows.ExtendedPrototypeFlowsTests.test_same_payment_request_is_idempotent_and_does_not_debit_twice) ... ok
+test_database_audit_failure_rolls_back_payment_and_receipt_together (beneficios.tests.test_extension_flows.ExtendedPrototypeFlowsTests.test_database_audit_failure_rolls_back_payment_and_receipt_together) ... Service Unavailable: /pagar/
+ok
+test_beneficiary_creates_report_and_can_only_read_own_reports (beneficios.tests.test_support_followup.SupportFollowupTests.test_beneficiary_creates_report_and_can_only_read_own_reports) ... Bad Request: /reportes/
+ok
+test_admin_filters_and_transitions_reports_without_overwriting_a_newer_state (beneficios.tests.test_support_followup.SupportFollowupTests.test_admin_filters_and_transitions_reports_without_overwriting_a_newer_state) ... ok
+test_verification_note_requires_restoration_and_preserves_the_first_record (beneficios.tests.test_support_followup.SupportFollowupTests.test_verification_note_requires_restoration_and_preserves_the_first_record) ... Forbidden: /seguimiento/interrupciones/1/verificar/
+ok
+test_ui_reviews_server_values_before_charge_and_ignores_changed_posted_fields (beneficios.tests.test_payment_review.PaymentReviewTests.test_ui_reviews_server_values_before_charge_and_ignores_changed_posted_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.522s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+ OK
+System check identified no issues (0 silenced).

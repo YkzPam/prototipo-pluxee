@@ -1,10 +1,10 @@
 # Prototipo académico Pluxee Chile
 
-Este es el prototipo web que construimos para la **Evaluación 3 de Ingeniería de Software**. Simula el portal de beneficios de alimentación Junaeb: un beneficiario puede consultar su saldo y sus movimientos, buscar comercios y pagar, y un administrador puede hacer seguimiento de todo lo que pasa en el sistema.
+Este es el prototipo web que construimos para la **Evaluación 3 de Ingeniería de Software** y que probamos en la **Evaluación 4**. Simula el portal de beneficios de alimentación Junaeb: un beneficiario puede consultar su saldo y sus movimientos, buscar comercios y pagar, y un administrador puede hacer seguimiento de todo lo que pasa en el sistema.
 
 Partimos del caso que trabajamos en la unidad anterior: qué debería pasar cuando una consulta de saldo se interrumpe o la sesión se cierra a mitad de camino. Todo funciona con datos inventados y en tu propio computador; **no se conecta a los sistemas reales de Pluxee**.
 
-> El informe con los diagramas y el reporte de pruebas corresponde a la Evaluación 4 y va por separado.
+> Estás en la rama **`evaluacion-4`**: el prototipo de la Evaluación 3 más las pruebas, las correcciones y la evidencia que se describen en el informe de la Evaluación 4. El informe se entrega por separado; sus registros están en [`docs/evidencia_evaluacion4`](docs/evidencia_evaluacion4/README.md).
 
 ---
 
@@ -22,10 +22,10 @@ Lo armamos para que funcione con un doble clic. La primera vez tarda unos minuto
 
 ### Paso 1. Descarga el proyecto
 
-1. Entra a **https://github.com/YkzPam/prototipo-pluxee** y fíjate en que esté seleccionada la rama **`evaluacion-3`**.
+1. Entra a **https://github.com/YkzPam/prototipo-pluxee/tree/evaluacion-4** y fíjate en que esté seleccionada la rama **`evaluacion-4`**.
 2. Haz clic en el botón verde **Code** y luego en **Download ZIP**.
 
-Si usas Git, también puedes clonarlo: `git clone --branch evaluacion-3 https://github.com/YkzPam/prototipo-pluxee.git`
+Si usas Git, también puedes clonarlo: `git clone --branch evaluacion-4 https://github.com/YkzPam/prototipo-pluxee.git`
 
 ### Paso 2. Extrae el ZIP
 
@@ -177,7 +177,7 @@ La guía propone una estructura de carpetas de ejemplo. Django organiza las cosa
 | `/src/services` | `beneficios/services.py` (consultas), `events.py` (bitácora), `responses.py` (respuestas) |
 | `/src/utils` | `validators.py`, `charts.py`, `csv_export.py`, `receipt_pdf.py`, `parameters.py` |
 | `/tests` | `beneficios/tests/`: 217 pruebas y la evidencia de cada corrección |
-| `/docs` | `docs/` (revisión de código y guía de presentación) y este README |
+| `/docs` | `docs/` (revisión de código, guía de presentación y evidencia de la Evaluación 4) y este README |
 | `/config` | `config/`: entornos de desarrollo, pruebas y producción, cifrado y HTTPS |
 
 ### 4.3 Principios SOLID y código limpio
@@ -213,7 +213,7 @@ Además, siempre que se puede, el sistema solo acepta valores de una **lista cer
 
 Cada vez que subimos cambios a GitHub, **GitHub Actions** repite esta verificación automáticamente (`.github/workflows/verificacion.yml`). Ahí no se instala el cliente de MySQL porque las pruebas usan SQLite. El resultado de cada ejecución se puede ver en la pestaña **Actions** del repositorio público `YkzPam/prototipo-pluxee`.
 
-La rama **`evaluacion-3`** es la entrega del prototipo. El informe de la Evaluación 4 irá en su propia rama, sin reemplazar esta. Para identificar exactamente lo entregado basta con la rama y el código (hash) del último commit.
+La rama **`evaluacion-3`** es la entrega del prototipo y se conserva sin cambios. La rama **`evaluacion-4`** agrega las pruebas unitarias, la corrección que pidió la prueba de penetración, los scripts `scripts/recorridos_sistema.py` y `scripts/analisis_zap.py`, y la evidencia de `docs/evidencia_evaluacion4/`. Para identificar exactamente lo entregado basta con la rama y el código (hash) del último commit.
 
 También hay un despliegue local completo: `.venv\Scripts\python.exe scripts\entregar.py --desplegar`. Arma el ZIP verificado, prueba la versión nueva en otro puerto con HTTPS y MySQL y, solo si todo funciona, la pasa al puerto 8443. Los resultados quedan en `dist/verificacion_local.txt` y `dist/despliegue_local.json`.
 

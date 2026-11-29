@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+Referrer-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Cache-Control: no-store, private
+Pragma: no-cache
+Vary: Cookie
+Content-Length: 9920
+Strict-Transport-Security: max-age=3600
+X-Content-Type-Options: nosniff
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie:  __Host-pluxee_portal_csrf=(omitido); expires=Wed, 24 Nov 2027 20:19:17 GMT; HttpOnly; Max-Age=31449600; Path=/; SameSite=Lax; Secure
+Date: Wed, 25 Nov 2026 20:19:17 GMT
+Server: Prototipo

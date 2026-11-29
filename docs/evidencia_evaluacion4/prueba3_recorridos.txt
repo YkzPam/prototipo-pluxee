@@ -1,0 +1,28 @@
+Servidor Waitress en http://127.0.0.1:8768 | base SQLite nueva | datos ficticios de preparar_demo
+
+S01 Inicio y consultas
+  GET /api/cuentas/1/saldo/        -> HTTP 200 | saldo 30.250 CLP
+  GET /api/cuentas/1/movimientos/  -> HTTP 200 | 5 movimientos
+  GET /seguimiento/ (administrador)    -> HTTP 200 | panel de seguimiento
+
+S02 Pago QR simulado de 2.500 CLP en Supermercado El Trigal
+  POST /pagar/ (revisión)              -> HTTP 302 | resumen HTTP 200
+  POST /pagar/ (confirmación)          -> HTTP 302 | comprobante 652652f5…
+  POST /pagar/ (confirmación repetida) -> HTTP 302 | mismo comprobante: True
+  GET comprobante PDF                  -> HTTP 200 | application/pdf
+  GET saldo y movimientos              -> HTTP 200 | saldo 27.750 CLP | 6 movimientos
+
+S03 Reporte de soporte
+  POST /reportes/ (beneficiario)       -> HTTP 302 | reporte registrado
+  POST estado «review» (administrador)   -> HTTP 302
+  POST estado «resolved» (administrador) -> HTTP 302
+  GET /reportes/ (beneficiario)        -> folio 6e7f885d… visible: True | respuesta visible: True
+
+S04 Recuperación de saldo ante una interrupción
+  POST /seguimiento/servicios/ interrumpe saldo -> HTTP 302
+  GET saldo durante la interrupción    -> HTTP 503 | estado pending | último saldo confirmado 27750 | Retry-After 2
+  GET saldo (reintento inmediato)      -> HTTP 429 | Retry-After 2
+  POST /seguimiento/servicios/ restablece -> HTTP 302
+  GET saldo tras el restablecimiento   -> HTTP 200 | saldo 27.750 CLP
+
+4 recorridos ejecutados.
