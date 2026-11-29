@@ -213,7 +213,7 @@ Además, siempre que se puede, el sistema solo acepta valores de una **lista cer
 
 Cada vez que subimos cambios a GitHub, **GitHub Actions** repite esta verificación automáticamente (`.github/workflows/verificacion.yml`). Ahí no se instala el cliente de MySQL porque las pruebas usan SQLite. El resultado de cada ejecución se puede ver en la pestaña **Actions** del repositorio público `YkzPam/prototipo-pluxee`.
 
-La rama **`evaluacion-3`** es la entrega del prototipo y se conserva sin cambios. La rama **`evaluacion-4`** agrega las pruebas unitarias, la corrección que pidió la prueba de penetración, los scripts `scripts/recorridos_sistema.py` y `scripts/analisis_zap.py`, y la evidencia de `docs/evidencia_evaluacion4/`. Para identificar exactamente lo entregado basta con la rama y el código (hash) del último commit.
+La rama **`evaluacion-3`** es la entrega del prototipo y se conserva sin cambios. La rama **`evaluacion-4`** agrega las pruebas unitarias, la corrección que pidió la prueba de penetración, los scripts `scripts/recorridos_sistema.py`, `scripts/recorridos_acceso.py` y `scripts/analisis_zap.py`, y la evidencia de `docs/evidencia_evaluacion4/`. Para identificar exactamente lo entregado basta con la rama y el código (hash) del último commit.
 
 También hay un despliegue local completo: `.venv\Scripts\python.exe scripts\entregar.py --desplegar`. Arma el ZIP verificado, prueba la versión nueva en otro puerto con HTTPS y MySQL y, solo si todo funciona, la pasa al puerto 8443. Los resultados quedan en `dist/verificacion_local.txt` y `dist/despliegue_local.json`.
 

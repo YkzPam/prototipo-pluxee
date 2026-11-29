@@ -111,3 +111,7 @@ Fecha: 25 de noviembre de 2026. Con el prototipo en modo de presentación se com
 ## Pruebas 2 y 3 del informe: repetición con registro
 
 Fecha: 28 de noviembre de 2026. Se repitieron los diez casos de integración y los recorridos S01 a S04, todos con el resultado previsto. El perfil de carga se ejecutó dos veces: la primera, con otras pruebas en paralelo, completó 2.399 consultas correctas de 2.400 (una falló por tiempo de espera) con percentil 95 de 1.047 ms; la segunda, sin otras pruebas, completó 2.400 de 2.400 con percentil 95 de 406 ms. Ambas cumplen RNF01 y RNF02. Los registros están en `docs/evidencia_evaluacion4/`.
+
+## Pruebas 5 y 6 del informe: autenticación y autorización
+
+Fecha: 29 de noviembre de 2026. `scripts/recorridos_acceso.py` ejecutó contra el servidor en funcionamiento 13 casos de autenticación y 10 de autorización, con 107 comprobaciones y todas con el resultado esperado. El caso AU06 vuelve a verificar la corrección CF02. No se encontraron fallas nuevas; se registraron cuatro observaciones (OB-01 a OB-04) con su propuesta de mejora en el informe. Los registros están en `docs/evidencia_evaluacion4/`.

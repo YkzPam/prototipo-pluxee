@@ -1,0 +1,160 @@
+Servidor Waitress en http://127.0.0.1:8769 | base SQLite nueva | datos ficticios de preparar_demo
+
+AU01 Ingreso correcto y sesión nueva
+  POST /ingresar/ con credenciales correctas -> HTTP 302 a /
+  Página de inicio con la sesión -> HTTP 200
+  Cookie de sesión HttpOnly y SameSite=Lax -> True
+  El identificador de sesión es nuevo -> True
+  Identificador impuesto antes del ingreso (fijación) se conserva -> False
+  GET saldo con el identificador impuesto -> HTTP 401
+
+AU02 Credenciales incorrectas con mensaje único
+  Contraseña incorrecta -> HTTP 200, sesión: False
+  Usuario inexistente -> HTTP 200, sesión: False
+  Ambos muestran el mismo mensaje -> True
+  Tiempo de respuesta (mediana): usuario existente 373 ms | inexistente 373 ms
+  Diferencia menor a 100 ms -> True
+
+AU03 Entradas inválidas o maliciosas
+  POST /ingresar/ con usuario vacío -> HTTP 200, sesión: False
+  POST /ingresar/ con usuario ' OR 1=1 -- -> HTTP 200, sesión: False
+  POST /ingresar/ con usuario de 151 caracteres -> HTTP 200, sesión: False
+  POST /ingresar/ con contraseña de 129 caracteres -> HTTP 200, sesión: False
+  Redirección a un sitio externo después del ingreso -> /
+
+AU04 Bloqueo por intentos fallidos
+  Registro de la cuenta de prueba -> HTTP 302
+  Ingreso antes de los intentos -> HTTP 302
+  5 intentos con contraseña incorrecta -> HTTP 200
+  Sexto intento con la contraseña CORRECTA -> HTTP 302   [NO CUMPLE: se esperaba rechazado]
+  Duración del bloqueo (minutos) -> 0   [NO CUMPLE: se esperaba 15]
+
+AU05 Política de contraseñas en el registro
+  Contraseña corta (8 caracteres) -> rechazada
+  Contraseña solo números -> rechazada
+  Contraseña sin número ni símbolo -> rechazada
+  Contraseña sin símbolo -> rechazada
+  Contraseña igual al usuario -> rechazada
+  Contraseña de 15 caracteres con letras, número y símbolo -> aceptada
+  Formato guardado -> pbkdf2_sha256
+
+AU06 Contraseña temporal asignada por administración
+  Administrador asigna la contraseña temporal -> HTTP 302
+  La sesión anterior del usuario -> HTTP 401
+  Ingreso con la contraseña temporal -> HTTP 302 a /cuenta/clave/
+  Intento de usar Pagar sin cambiarla -> HTTP 302 a /cuenta/clave/
+  Cambio por la misma contraseña temporal -> rechazado
+  Cambio con la contraseña actual equivocada -> rechazado
+  Cambio por una contraseña nueva y segura -> aceptado
+  Inicio después del cambio -> HTTP 200
+
+AU07 Cambio de contraseña y cierre de las otras sesiones
+  Cambio de contraseña en la sesión A -> HTTP 302
+  Sesión A después del cambio -> HTTP 200
+  Sesión B después del cambio -> HTTP 401
+  «Cerrar otras sesiones» desde la sesión A -> HTTP 302
+  Sesión B después de «Cerrar otras sesiones» -> HTTP 401
+
+AU08 Cuenta desactivada
+  Administrador desactiva la cuenta -> HTTP 302
+  Sesión que estaba abierta -> HTTP 401
+  Nuevo ingreso con la contraseña correcta -> rechazado
+
+AU09 Cierre de sesión
+  Copia de la cookie antes del cierre -> HTTP 200
+  GET /salir/ (no permitido) -> HTTP 405
+  POST /salir/ -> HTTP 302 a /ingresar/
+  Cookie anterior reutilizada en otro navegador -> HTTP 401
+  Cache-Control de las páginas privadas -> no-store, private
+
+AU10 Protección CSRF
+  POST /ingresar/ sin token -> HTTP 403
+  POST /salir/ sin token -> HTTP 403
+  POST /cuenta/clave/ sin token -> HTTP 403
+
+AU11 Clave dinámica que autoriza un pago
+  Clave generada con el PIN -> 4 dígitos
+  Vigencia (minutos) -> 90
+  Pago con una clave equivocada -> HTTP 400
+  Pago con la clave desde otra sesión -> HTTP 400
+  Pago con la clave en la sesión que la generó -> HTTP 302
+  Segundo pago con la misma clave -> HTTP 400
+
+AU12 Vencimiento por inactividad
+  Límite configurado (minutos) -> 20   [NO CUMPLE: se esperaba 15]
+  Consulta con la sesión activa -> HTTP 200
+  Copia de la cookie con la sesión activa -> HTTP 200
+  Consulta tras superar el límite (reducido a 4 s) -> HTTP 401, expired
+  Cookie vencida reutilizada -> HTTP 401
+  Revisar el reloj no renueva la sesión -> HTTP 401
+
+AU13 Duración máxima de la sesión
+  Límite configurado (horas) -> 8
+  Consultas continuas antes del límite -> HTTP 200
+  Consulta tras la duración máxima (reducida a 5 s) -> HTTP 401
+
+AZ01 Visitante sin sesión
+  Páginas protegidas que redirigen al ingreso -> 28 de 28
+  Servicios de datos que responden HTTP 401 -> 4 de 4
+
+AZ02 Beneficiario en las páginas de administración
+  Páginas de administración que responden HTTP 403 -> 14 de 14
+  Páginas propias que responden HTTP 200 -> 14 de 14
+
+AZ03 Beneficiario intenta operaciones administrativas
+  POST Interrumpir el servicio de saldo -> HTTP 403
+  POST Cambiar la contraseña de otro usuario -> HTTP 403
+  POST Abonar dinero a una cuenta -> HTTP 403
+  POST Cambiar los parámetros del sistema -> HTTP 403
+  POST Crear un usuario -> HTTP 403
+  POST Crear un comercio -> HTTP 403
+  Los datos no cambiaron -> True
+
+AZ04 Acceso a la cuenta de otro beneficiario
+  GET Saldo ajeno cambiando el identificador -> HTTP 403, con datos: False
+  GET Movimientos ajenos cambiando el identificador -> HTTP 403, con datos: False
+  GET Cuenta inexistente cambiando el identificador -> HTTP 403, con datos: False
+  GET Detalle de un movimiento ajeno -> rechazado
+
+AZ05 Comprobantes, reportes y notificaciones ajenos
+  Titular abre su comprobante -> HTTP 200
+  Otro beneficiario abre el mismo comprobante -> HTTP 404
+  Otro beneficiario descarga el PDF -> HTTP 404
+  Reporte propio visible para el titular -> True
+  Reporte visible para otro beneficiario -> False
+  Otro beneficiario marca como leída la notificación -> HTTP 404
+
+AZ06 Escalación de privilegios con campos agregados
+  Registro con is_staff=1: queda como administrador -> [False]
+  Perfil con is_staff=1: queda como administrador -> [False]
+  GET /seguimiento/ después del intento -> HTTP 403
+
+AZ07 Pago con la cuenta de otro usuario
+  Cargos nuevos en la cuenta ajena -> 0
+  Pagos nuevos en la cuenta propia -> 1
+
+AZ08 Segregación: administrador en funciones del beneficiario
+  Páginas de administración que responden HTTP 200 -> 14 de 14
+  GET saldo de un beneficiario -> HTTP 403
+  GET movimientos de un beneficiario -> HTTP 403
+  GET / -> HTTP 302 a /seguimiento/
+  GET /pagar/ -> HTTP 302 a /seguimiento/
+  GET /tarjeta/ -> HTTP 302 a /seguimiento/
+  GET /comercios/ -> HTTP 302 a /seguimiento/
+  GET /perfil/ -> HTTP 302 a /seguimiento/
+  Pagos creados por el administrador -> 0
+
+AZ09 Segregación: el administrador no gestiona cuentas administrativas
+  GET su propia ficha de usuario -> HTTP 404
+  GET ficha de otro administrador -> HTTP 404
+  POST desactivar a otro administrador -> HTTP 404
+  POST convertir a un beneficiario en administrador -> [False]
+
+AZ10 Registro de los intentos en la bitácora
+  Accesos denegados del beneficiario en la bitácora -> 25
+  Quedaron registrados al menos los 20 intentos sobre administración -> True
+  La bitácora es visible para el administrador -> HTTP 200
+  La bitácora es visible para el beneficiario -> HTTP 403
+
+Autenticación: 11 de 13 casos aprobados.
+Autorización: 10 de 10 casos aprobados.

@@ -53,3 +53,15 @@ En la primera medición, las consultas de más de 3 segundos se concentraron ent
 - `prueba4_suite_217.txt`: suite completa después de la corrección.
 
 `scripts\analisis_zap.py` es el script que dirigió el análisis. Para publicarlo se cambiaron la ubicación de los resultados, la lectura de la clave de la API (variable `ZAP_API_KEY`) y el origen de las cuentas de demostración. No se publican los archivos de sesión de ZAP, porque contienen cookies.
+
+## Pruebas 5 y 6: autenticación y autorización
+
+`prueba5_y_6_recorridos.txt` es la salida del 29 de noviembre de 2026: 13 casos de autenticación (65 comprobaciones) y 10 de autorización (42 comprobaciones), todos con el resultado esperado. Se repite con:
+
+```cmd
+.venv\Scripts\python.exe scripts\recorridos_acceso.py
+```
+
+`prueba5_y_6_control_negativo.txt` es una ejecución con la configuración alterada a propósito (`LOGIN_MAX_ATTEMPTS=10` y `SESSION_IDLE_SECONDS=1200`). El script señala las fallas en AU04 (bloqueo) y AU12 (inactividad), lo que confirma que las detecta.
+
+`prueba5_y_6_suite_89.txt` es la salida de las 89 pruebas automáticas relacionadas con el acceso, las sesiones, las contraseñas y los permisos.
