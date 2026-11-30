@@ -7,7 +7,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST, require_http_methods
 from .forms_support import SupportReportFilterForm, SupportReportForm, SupportReportUpdateForm
 from .models import SupportReport
-from .security import protected
+from .security import protected, redirect_administrator
 from .support_history import capture_report, save_report_change
 
 
@@ -21,7 +21,7 @@ NEXT_STATUS = {
 @protected()
 def reportar_problema(request):
     if request.user.is_staff:
-        return redirect('seguimiento')
+        return redirect_administrator(request)
 
     status = 200
     if request.method == 'POST':

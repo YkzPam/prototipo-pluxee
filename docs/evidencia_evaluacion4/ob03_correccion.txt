@@ -1,0 +1,218 @@
+# Corrección OB-03, 30 de noviembre de 2026
+
+## Prueba nueva (test_segregacion_admin.py)
+
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 3 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, beneficios, contenttypes, identidad, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying identidad.0001_initial... OK
+  Applying identidad.0002_demo_login_directo... OK
+  Applying identidad.0003_clave_admin_demo... OK
+  Applying identidad.0004_user_access_revision_alter_user_is_staff_and_more... OK
+  Applying beneficios.0001_initial... OK
+  Applying beneficios.0002_funciones_academicas... OK
+  Applying beneficios.0003_remove_movement_movement_amount_positive_and_more... OK
+  Applying beneficios.0004_registrar_interrupciones... OK
+  Applying beneficios.0005_reportes_y_comprobacion... OK
+  Applying beneficios.0006_medios_pago... OK
+  Applying beneficios.0007_movement_credit_reference... OK
+  Applying beneficios.0008_auditevent_target... OK
+  Applying beneficios.0009_notification... OK
+  Applying beneficios.0010_incident_assignment_history... OK
+  Applying beneficios.0011_datos_demo_realistas... OK
+  Applying beneficios.0012_parametros_sistema... OK
+  Applying beneficios.0013_categorias_y_ayuda... OK
+  Applying sessions.0001_initial...test_cada_pagina_del_beneficiario_redirige_y_queda_registrada (beneficios.tests.test_segregacion_admin.AdministradorEnPaginasDelBeneficiarioTests.test_cada_pagina_del_beneficiario_redirige_y_queda_registrada) ... ok
+test_el_inicio_no_se_registra_porque_ambos_perfiles_llegan_ahi_al_ingresar (beneficios.tests.test_segregacion_admin.AdministradorEnPaginasDelBeneficiarioTests.test_el_inicio_no_se_registra_porque_ambos_perfiles_llegan_ahi_al_ingresar) ... ok
+test_el_registro_no_guarda_datos_de_la_solicitud (beneficios.tests.test_segregacion_admin.AdministradorEnPaginasDelBeneficiarioTests.test_el_registro_no_guarda_datos_de_la_solicitud) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.108s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
+
+## Suite completa con cobertura: 2565 sentencias, 263 sin ejecutar, 90 %
+
+Creating test database for alias 'default'...
+...Forbidden: /seguimiento/bitacora/
+Forbidden: /seguimiento/exportar/
+Method Not Allowed (POST): /seguimiento/exportar/
+..Bad Request: /seguimiento/exportar/
+Bad Request: /seguimiento/exportar/
+.Not Found: /seguimiento/bitacora/
+Not Found: /seguimiento/exportar/
+Not Found: /seguimiento/bitacora/
+Not Found: /seguimiento/exportar/
+Not Found: /seguimiento/bitacora/
+Not Found: /seguimiento/exportar/
+.Forbidden: /seguimiento/bitacora/
+...Service Unavailable: /api/cuentas/1/saldo/
+.Service Unavailable: /api/cuentas/1/saldo/
+Forbidden: /api/cuentas/2/saldo/
+Unauthorized: /api/cuentas/1/saldo/
+.Service Unavailable: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+....Conflict: /pagar/
+.Service Unavailable: /pagar/
+..Bad Request: /pagar/
+Bad Request: /pagar/
+.Bad Request: /pagar/
+.Bad Request: /pagar/
+.Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+..Bad Request: /comercios/
+Bad Request: /comercios/
+Bad Request: /comercios/
+Bad Request: /comercios/
+Not Found: /comercios/3/favorito/
+Method Not Allowed (GET): /comercios/1/favorito/
+..Forbidden (CSRF cookie not set.): /pagar/
+Forbidden (CSRF token missing.): /tarjeta/
+Forbidden (CSRF token missing.): /perfil/
+Forbidden (CSRF token missing.): /comercios/1/favorito/
+..Not Found: /pagar/comprobante/2508d584-578d-4711-9b45-8573f7ad06ab/
+Not Found: /pagar/comprobante/77e1d9e6-2612-4fc5-8d64-2ff9eb31e291/
+.Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Bad Request: /pagar/
+Too Many Requests: /pagar/
+.Bad Request: /perfil/
+Bad Request: /perfil/
+Bad Request: /perfil/
+Bad Request: /perfil/
+Bad Request: /perfil/
+..Conflict: /pagar/
+Conflict: /pagar/
+...Service Unavailable: /pagar/
+Service Unavailable: /pagar/
+...........Forbidden: /seguimiento/
+Forbidden: /seguimiento/servicios/
+.Service Unavailable: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+Service Unavailable: /api/cuentas/1/movimientos/
+..Unauthorized: /api/movimientos/1/detalle/
+Not Found: /api/movimientos/1/detalle/
+Service Unavailable: /api/movimientos/1/detalle/
+...Not Found: /notificaciones/2/leer/
+Forbidden (CSRF cookie not set.): /notificaciones/leer-todas/
+.Bad Request: /api/cuentas/1/movimientos/
+.....Bad Request: /reportes/
+..Forbidden (CSRF cookie not set.): /cuenta/clave/
+..Forbidden: /api/cuentas/1/saldo/
+Forbidden: /api/sesion/actividad/
+.Forbidden: /seguimiento/
+Unauthorized: /api/sesion/actividad/
+Unauthorized: /api/sesion/actividad/
+.Service Unavailable: /pagar/
+.Bad Request: /pagar/
+Bad Request: /pagar/
+.Conflict: /pagar/
+Bad Request: /pagar/
+.Bad Request: /pagar/clave-dinamica/
+Too Many Requests: /pagar/clave-dinamica/
+Conflict: /pagar/clave-dinamica/
+.Bad Request: /pagar/
+...Bad Request: /pagar/
+Bad Request: /pagar/
+.Bad Request: /pagar/
+.Conflict: /pagar/
+Conflict: /pagar/
+.Service Unavailable: /pagar/
+Service Unavailable: /pagar/
+Conflict: /pagar/
+.Conflict: /pagar/
+Bad Request: /pagar/
+...Bad Request: /pagar/
+Forbidden (CSRF token missing.): /pagar/
+..Unauthorized: /api/consultas/estado/
+.Unauthorized: /api/consultas/estado/
+Forbidden: /api/consultas/estado/
+Method Not Allowed (POST): /api/consultas/estado/
+.Service Unavailable: /api/consultas/estado/
+................Bad Request: /reportes/
+.Forbidden: /seguimiento/reportes/
+Forbidden: /seguimiento/reportes/60353ce1-44af-4e0e-8677-283690a2d925/
+Forbidden (CSRF cookie not set.): /reportes/
+Method Not Allowed (GET): /seguimiento/reportes/60353ce1-44af-4e0e-8677-283690a2d925/
+Forbidden (CSRF token missing.): /seguimiento/reportes/60353ce1-44af-4e0e-8677-283690a2d925/
+..Forbidden: /seguimiento/interrupciones/1/verificar/
+..Forbidden: /seguimiento/parametros/
+Forbidden: /seguimiento/parametros/
+..Bad Request: /seguimiento/parametros/
+Bad Request: /seguimiento/parametros/
+Bad Request: /seguimiento/parametros/
+Bad Request: /seguimiento/parametros/
+Bad Request: /seguimiento/parametros/
+............Unauthorized: /api/cuentas/1/saldo/
+Forbidden: /api/cuentas/1/saldo/
+.Forbidden: /seguimiento/usuarios/4/
+..Forbidden: /seguimiento/usuarios/
+Forbidden: /seguimiento/usuarios/crear/
+Forbidden: /seguimiento/usuarios/4/
+Forbidden: /seguimiento/usuarios/4/
+..Unauthorized: /api/cuentas/1/saldo/
+...Not Found: /seguimiento/usuarios/2/
+....Unauthorized: /api/cuentas/1/saldo/
+.Forbidden: /api/cuentas/2/saldo/
+Forbidden: /api/cuentas/2/movimientos/
+Forbidden: /api/cuentas/999999/saldo/
+...Forbidden: /api/cuentas/1/saldo/
+.Method Not Allowed (GET): /seguimiento/servicios/
+...Forbidden: /seguimiento/
+Forbidden: /seguimiento/servicios/
+......Unauthorized: /api/cuentas/1/saldo/
+Unauthorized: /api/cuentas/1/movimientos/
+..Unauthorized: /api/cuentas/1/saldo/
+Unauthorized: /api/cuentas/1/saldo/
+...Service Unavailable: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+Too Many Requests: /api/cuentas/1/saldo/
+.Bad Request: /api/cuentas/1/movimientos/
+Bad Request: /api/cuentas/1/movimientos/
+Bad Request: /api/cuentas/1/movimientos/
+Bad Request: /api/cuentas/1/movimientos/
+Bad Request: /api/cuentas/1/movimientos/
+...Method Not Allowed (GET): /salir/
+Unauthorized: /api/cuentas/1/saldo/
+..Service Unavailable: /api/cuentas/1/movimientos/
+....Forbidden (CSRF cookie not set.): /ingresar/
+Forbidden (CSRF cookie not set.): /seguimiento/servicios/
+Forbidden (CSRF token missing.): /salir/
+..............................................................
+----------------------------------------------------------------------
+Ran 220 tests in 46.458s
+
+OK
+Destroying test database for alias 'default'...
+Found 220 test(s).
+System check identified no issues (0 silenced).

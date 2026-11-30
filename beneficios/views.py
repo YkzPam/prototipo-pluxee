@@ -25,7 +25,7 @@ from .forms import LoginForm, MovementFilterForm, ServiceStateForm
 from .models import AuditEvent, BenefitAccount, Merchant, Movement, Payment, ServiceInterruption, ServiceState, SERVICE_CODES
 from .policies import session_policy, session_return_path
 from .responses import UpdatedResponseCreator, PendingResponseCreator, RejectedResponseCreator
-from .security import protected, login_blocked, login_failed, clear_login_failures
+from .security import protected, login_blocked, login_failed, clear_login_failures, redirect_administrator
 from .services import MockDataServiceAdapter, SourceUnavailable
 from .templatetags.merchant_visuals import merchant_slug
 
@@ -76,7 +76,8 @@ def _account(request):
 
 def _benefit_page(request, template, active_page, *, account_context=None):
     if request.user.is_staff:
-        return redirect('seguimiento')
+        # Ambos perfiles llegan al inicio al ingresar, por eso ahí solo se redirige.
+        return redirect('seguimiento') if active_page == 'inicio' else redirect_administrator(request)
     account = _account(request)
     if account is None:
         return render(request, 'error.html', {'title': 'Cuenta no disponible', 'status': 404,

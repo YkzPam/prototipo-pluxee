@@ -75,7 +75,7 @@ El **PIN para pagar es `4826`**. Estas claves son públicas a propósito: son pa
 
 ### Paso 6 (opcional). Comprueba que todo esté bien
 
-Haz doble clic en **`verificar.cmd`**. Corre las 217 pruebas automáticas y te avisa si la cobertura baja de 80 %.
+Haz doble clic en **`verificar.cmd`**. Corre las 220 pruebas automáticas y te avisa si la cobertura baja de 80 %.
 
 ### Las próximas veces
 
@@ -176,7 +176,7 @@ La guía propone una estructura de carpetas de ejemplo. Django organiza las cosa
 | `/src/models` | `beneficios/models.py`, `identidad/models.py` y las migraciones |
 | `/src/services` | `beneficios/services.py` (consultas), `events.py` (bitácora), `responses.py` (respuestas) |
 | `/src/utils` | `validators.py`, `charts.py`, `csv_export.py`, `receipt_pdf.py`, `parameters.py` |
-| `/tests` | `beneficios/tests/`: 217 pruebas y la evidencia de cada corrección |
+| `/tests` | `beneficios/tests/`: 220 pruebas y la evidencia de cada corrección |
 | `/docs` | `docs/` (revisión de código, guía de presentación y evidencia de la Evaluación 4) y este README |
 | `/config` | `config/`: entornos de desarrollo, pruebas y producción, cifrado y HTTPS |
 

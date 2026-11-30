@@ -65,3 +65,12 @@ En la primera medición, las consultas de más de 3 segundos se concentraron ent
 `prueba5_y_6_control_negativo.txt` es una ejecución con la configuración alterada a propósito (`LOGIN_MAX_ATTEMPTS=10` y `SESSION_IDLE_SECONDS=1200`). El script señala las fallas en AU04 (bloqueo) y AU12 (inactividad), lo que confirma que las detecta.
 
 `prueba5_y_6_suite_89.txt` es la salida de las 89 pruebas automáticas relacionadas con el acceso, las sesiones, las contraseñas y los permisos.
+
+## Corrección OB-03 (30 de noviembre de 2026)
+
+La Prueba 6 observó que el sistema redirigía al administrador que abría una página del beneficiario, pero no lo registraba. Se corrigió en `beneficios/security.py` y la protege `beneficios/tests/test_segregacion_admin.py`, que falla con el código anterior. El inicio (`/`) no se registra, porque ambos perfiles llegan ahí al ingresar.
+
+- `ob03_correccion.txt`: prueba nueva y suite completa (220 pruebas, 90 % de cobertura).
+- `ob03_recorridos_acceso.txt`: repetición de los recorridos AU01 a AU13 y AZ01 a AZ10.
+
+No se repitieron el análisis con ZAP, la medición de rendimiento ni las pruebas con MySQL.

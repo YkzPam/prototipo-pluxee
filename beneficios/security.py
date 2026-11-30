@@ -3,7 +3,7 @@ from functools import wraps
 from django.conf import settings
 from django.contrib.auth.views import redirect_to_login
 from django.db import OperationalError, connection, transaction
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.crypto import salted_hmac
 from . import parameters
@@ -68,6 +68,12 @@ def _store_attempts(keys):
 def clear_login_failures(request, username):
     # Un ingreso correcto no borra el contador general de IP.
     LoginThrottle.objects.filter(key=throttle_keys(request, username)[0][0]).delete()
+
+
+def redirect_administrator(request):
+    """El administrador no usa las páginas del beneficiario; el intento queda en la bitácora (OB-03)."""
+    record(request, 'access', 'denied', 'Administrador en una página del beneficiario; redirigido al seguimiento.')
+    return redirect('seguimiento')
 
 
 def protected(*, api=False, administrator=False):

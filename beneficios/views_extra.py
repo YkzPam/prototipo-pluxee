@@ -17,7 +17,7 @@ from .forms_extra import CardActionForm, DynamicCodeForm, MerchantSearchForm, Pa
 from .models import (BenefitAccount, DemoCard, HelpTopic, Merchant, MerchantFavorite, Movement, Payment,
                      PaymentThrottle)
 from .receipt_pdf import receipt_pdf
-from .security import protected
+from .security import protected, redirect_administrator
 from .services import MockDataServiceAdapter, SourceUnavailable
 
 
@@ -36,7 +36,7 @@ LEGACY_MERCHANT_DESCRIPTIONS = {
 
 def _beneficiary(request):
     if request.user.is_staff:
-        return None, redirect('seguimiento')
+        return None, redirect_administrator(request)
     account = BenefitAccount.objects.filter(user=request.user).first()
     if account is None:
         return None, render(request, 'error.html', {
